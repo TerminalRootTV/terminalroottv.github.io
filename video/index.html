@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vídeo Cirurgia – Mapa de Torres</title>
+<meta name="claude:search" content="Aplicativo para organizar as torres de cirurgia por vídeo do centro cirúrgico. Permite anotar cirurgias com horário, médico, sala, torre e marca, marcar o status por cores, receber alerta de torre repetida, sugestão de torre e resumo do dia. Visual em verde oliva e rosa suave, tipo agenda ou quadro de controle.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f0ec;--card:#fffdfb;--tx:#2a2d1e;--mut:#6f7260;--bd:#e4d9d3;--pri:#6b7a3a;--priTx:#fff;--rose:#eebfc5;--roseL:#f8e6e8;--warn:#b3363f;--warnBg:#fbe3e5;
+--g:#3f9b4f;--y:#e6b800;--r:#d64545;--o:#ef8a17;--n:#a8a597}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#22251a;--card:#2c3022;--tx:#f1eee6;--mut:#a9ab98;--bd:#3d4230;--pri:#9fb05a;--priTx:#1d2010;--rose:#b57f88;--roseL:#3b2c30;--warn:#ff9aa2;--warnBg:#4a2a2e}}
+:root[data-theme="dark"]{--bg:#22251a;--card:#2c3022;--tx:#f1eee6;--mut:#a9ab98;--bd:#3d4230;--pri:#9fb05a;--priTx:#1d2010;--rose:#b57f88;--roseL:#3b2c30;--warn:#ff9aa2;--warnBg:#4a2a2e}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{padding:12px 12px 100px;max-width:640px;margin-inline:auto}
+h1{font-size:20px;margin:4px 0 8px;color:var(--pri)}
+.row{display:flex;gap:8px;align-items:center}
+input,select,button{font:inherit;color:var(--tx)}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+button{border:0;border-radius:10px;padding:10px 12px;background:var(--pri);color:var(--priTx);cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+button.rose{background:var(--rose);color:#3a2427}
+.towers{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px;margin:10px 0}
+.tw{border-radius:10px;padding:6px 8px;background:var(--roseL);border:2px solid var(--bd);font-size:12px}
+.tw b{display:block;font-size:14px}
+.tw.sala{border-color:var(--g)}.tw.andamento{border-color:var(--y)}
+.card{background:var(--card);border:1px solid var(--bd);border-left:8px solid var(--n);border-radius:12px;padding:10px 12px;margin:10px 0}
+.card.sala{border-left-color:var(--g)}.card.andamento{border-left-color:var(--y)}
+.card.fim{border-left-color:var(--r);opacity:.75}.card.cancel{border-left-color:var(--o);opacity:.75}
+.top{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.sub{color:var(--mut);font-size:14px;margin:2px 0 8px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.st button{padding:8px 2px;font-size:12px;opacity:.45;color:#fff}
+.st button.on{opacity:1;outline:3px solid var(--tx)}
+.b-sala{background:var(--g)}.b-andamento{background:var(--y);color:#222!important}.b-fim{background:var(--r)}.b-cancel{background:var(--o)}
+.acts{display:flex;gap:8px;margin-top:8px}
+.acts button{padding:6px 10px;font-size:13px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;font-size:30px;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+.leg{font-size:12px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px}
+.alert{background:var(--warnBg);color:var(--warn);border-radius:10px;padding:8px 10px;font-size:14px;margin:8px 0}
+.sug{background:var(--roseL);border-radius:10px;padding:8px 10px;font-size:14px;margin:8px 0}
+.sug button{margin-top:6px;padding:6px 10px;font-size:13px}
+.badge{color:var(--warn);font-size:13px;font-weight:600;margin-bottom:6px}
+.sum{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+.sum div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-size:26px;color:var(--pri)}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin:28px 0 8px;line-height:1.5}
+.foot b{color:var(--tx);font-size:13px}
+#home,#login{min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,var(--roseL),var(--bg) 55%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;text-align:center}
+#home svg{width:190px;max-width:55%;height:auto}
+#home h1{font-size:30px;margin:14px 0 4px}
+#home p{color:var(--mut);margin:0 0 20px;max-width:300px}
+#home button,#login button{font-size:18px;padding:12px 36px}
+#login h1{font-size:26px;margin:10px 0 14px}#login input{max-width:280px;margin-bottom:8px}#login svg{width:110px}
+.pw{display:flex;gap:6px;margin-top:6px}.pw button{white-space:nowrap}
+[hidden]{display:none!important}
+.subt{font-size:12px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="home">
+<svg viewBox="0 0 200 260" role="img" aria-label="Torre de videocirurgia">
+ <rect x="30" y="236" width="140" height="10" rx="5" fill="#6b7a3a"/>
+ <circle cx="42" cy="250" r="7" fill="#4f5c2a"/><circle cx="158" cy="250" r="7" fill="#4f5c2a"/>
+ <rect x="94" y="120" width="12" height="118" fill="#8a9a52"/>
+ <rect x="40" y="148" width="120" height="86" rx="8" fill="#e8d6d9" stroke="#6b7a3a" stroke-width="3"/>
+ <rect x="52" y="158" width="96" height="14" rx="3" fill="#6b7a3a"/><circle cx="136" cy="165" r="3" fill="#eebfc5"/>
+ <rect x="52" y="178" width="96" height="14" rx="3" fill="#8a9a52"/><circle cx="136" cy="185" r="3" fill="#eebfc5"/>
+ <rect x="52" y="198" width="96" height="14" rx="3" fill="#6b7a3a"/><circle cx="136" cy="205" r="3" fill="#eebfc5"/>
+ <rect x="52" y="218" width="60" height="10" rx="3" fill="#8a9a52"/>
+ <rect x="22" y="18" width="156" height="104" rx="10" fill="#3a4222"/>
+ <rect x="30" y="26" width="140" height="88" rx="5" fill="#eebfc5"/>
+ <circle cx="100" cy="70" r="22" fill="none" stroke="#6b7a3a" stroke-width="5"/>
+ <path d="M100 56v28M86 70h28" stroke="#6b7a3a" stroke-width="5" stroke-linecap="round"/>
+ <path d="M160 190c26 0 26-40 6-40" fill="none" stroke="#4f5c2a" stroke-width="3"/>
+</svg>
+<h1 style="margin-bottom:0">Vídeo Cirurgia</h1><div class="subt" style="margin-bottom:14px">Mapa de torres</div>
+<p>Organize as torres de videocirurgia do dia em um só lugar.</p>
+<button onclick="enter()">Entrar</button>
+<div class="foot"><b>Desenvolvido por Camila De Carvalho Oliveira</b><br>Instrumentadora cirúrgica<br>Técnica em enfermagem</div>
+</div>
+
+<div id="login" hidden>
+<svg viewBox="0 0 200 260" aria-hidden="true"><rect x="22" y="18" width="156" height="104" rx="10" fill="#3a4222"/><rect x="30" y="26" width="140" height="88" rx="5" fill="#eebfc5"/><circle cx="100" cy="70" r="22" fill="none" stroke="#6b7a3a" stroke-width="5"/><path d="M100 56v28M86 70h28" stroke="#6b7a3a" stroke-width="5" stroke-linecap="round"/></svg>
+<h1>Entrar</h1>
+<input id="lU" placeholder="Usuário" autocomplete="username" autocapitalize="none" onkeydown="if(event.key==='Enter')$('lP').focus()">
+<input id="lP" type="password" placeholder="Senha" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+<div class="alert" id="lErr" hidden></div>
+<button onclick="doLogin()" style="margin-top:6px">Entrar</button>
+<button class="ghost" style="margin-top:8px;font-size:14px;padding:8px 20px" onclick="$('login').hidden=true;$('home').hidden=false">Voltar</button>
+</div>
+
+<div id="app" hidden>
+<div class="row"><div style="flex:1;cursor:pointer" onclick="goHome()"><h1 style="margin:0">Vídeo Cirurgia</h1><div class="subt">Mapa de torres</div></div><button class="rose" onclick="openSum()">Resumo</button><button class="ghost" onclick="openCfg()">Torres</button></div>
+<div class="row" style="margin:6px 0"><span id="who" class="subt" style="flex:1;margin:0"></span><button id="bUsr" class="ghost" hidden onclick="openUsr()">Usuários</button><button class="ghost" onclick="logout()">Sair</button></div>
+<input type="date" id="dia" onchange="render()">
+<div class="towers" id="towers"></div>
+<div class="leg"><span><i class="dot" style="background:var(--n)"></i>Agendada</span><span><i class="dot" style="background:var(--g)"></i>Em sala</span><span><i class="dot" style="background:var(--y)"></i>Acontecendo</span><span><i class="dot" style="background:var(--r)"></i>Acabou</span><span><i class="dot" style="background:var(--o)"></i>Cancelou</span></div>
+<div id="list"></div>
+<div class="foot"><b>Desenvolvido por Camila De Carvalho Oliveira</b><br>Instrumentadora cirúrgica<br>Técnica em enfermagem</div>
+<button class="fab" onclick="openForm()" aria-label="Nova cirurgia">+</button>
+</div>
+
+<div class="modal" id="mForm"><div class="sheet">
+<h1 id="fTitle">Nova cirurgia</h1>
+<div class="row"><div style="flex:1"><label>Horário</label><input type="time" id="fHora" oninput="check()"></div>
+<div style="flex:1"><label>Duração prevista</label><select id="fDur" onchange="check()"><option value="60">1 h</option><option value="90">1h30</option><option value="120" selected>2 h</option><option value="180">3 h</option><option value="240">4 h</option><option value="300">5 h</option></select></div></div>
+<label>Médico(a)</label><input id="fMed" placeholder="Dr(a).">
+<label>Procedimento</label><input id="fProc" placeholder="Ex.: colecistectomia">
+<label>Sala</label><input id="fSala" placeholder="Nº da sala">
+<label>Material da cirurgia (marca)</label><select id="fMat" onchange="check()"></select>
+<div class="sug" id="fSug"></div>
+<label>Torre</label><select id="fTorre" onchange="check()"></select>
+<div class="alert" id="fAlert" hidden></div>
+<div class="acts"><button onclick="save()" style="flex:1">Salvar</button><button class="ghost" onclick="closeM('mForm')">Cancelar</button></div>
+</div></div>
+
+<div class="modal" id="mCfg"><div class="sheet">
+<h1>Torres e representantes</h1><div id="cfgList"></div>
+<label>Dados deste usuário em arquivo .txt</label>
+<div class="acts" style="margin:0 0 10px"><button class="ghost" onclick="exp()">Salvar em .txt</button><button class="ghost" onclick="$('fImp').click()">Abrir .txt</button><input type="file" id="fImp" accept=".txt,.json" hidden onchange="imp(this)"></div>
+<div class="acts"><button onclick="saveCfg()" style="flex:1">Salvar</button><button class="ghost" onclick="closeM('mCfg')">Fechar</button></div>
+</div></div>
+
+<div class="modal" id="mSum"><div class="sheet">
+<h1>Resumo do dia</h1><div id="sumBody"></div>
+<div class="acts"><button class="ghost" onclick="closeM('mSum')" style="flex:1">Fechar</button></div>
+</div></div>
+
+<div class="modal" id="mUsr"><div class="sheet">
+<h1>Usuários</h1>
+<div class="sug" id="uNote">Para valer para todos, baixe o <b>usuarios.txt</b> e substitua o arquivo no GitHub.<br><button class="rose" onclick="dl('usuarios.txt',serU())">Baixar usuarios.txt</button></div>
+<div id="usrList"></div>
+<label>Novo usuário</label><input id="nU" placeholder="Nome de usuário (sem espaços)" autocapitalize="none">
+<div class="pw"><input id="nP" placeholder="Senha"><select id="nA" style="width:auto"><option value="0">Usuário</option><option value="1">Admin</option></select></div>
+<div class="alert" id="uErr" hidden></div>
+<div class="acts"><button onclick="addUsr()" style="flex:1">Criar usuário</button><button class="ghost" onclick="closeM('mUsr')">Fechar</button></div>
+</div></div>
+
+<script>
+var KEY='torresvideo1',BASE='torresvideo1',USER=null,USERS=[],ready=null,uDel=null,S={torres:[],cir:[]},editId=null,delId=null;
+function load(){S={torres:[],cir:[]};try{var r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+ if(!S.torres||!S.torres.length){S.torres=[];for(var i=1;i<=7;i++)S.torres.push({n:i,marca:''})}
+ if(!S.cir)S.cir=[]}
+function persist(){if(!USER)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function hoje(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+async function sha(s){try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(e){return 'p:'+s}}
+function hp(u,p){return sha('torres:'+u+':'+p)}
+function parseU(t){return t.split(/\r?\n/).map(function(l){return l.trim()}).filter(function(l){return l&&l[0]!=='#'}).map(function(l){var a=l.split(';');return{u:(a[0]||'').toLowerCase(),h:a[1]||'',a:a[2]==='admin'}}).filter(function(x){return x.u&&x.h})}
+function serU(){return '# usuario;hash;perfil\n'+USERS.map(function(x){return x.u+';'+x.h+';'+(x.a?'admin':'user')}).join('\n')+'\n'}
+function isAdm(){var x=USERS.filter(function(a){return a.u===USER})[0];return !!(x&&x.a)}
+async function initUsers(){var t='',d='';
+ try{var r=await fetch('usuarios.txt?'+Date.now(),{cache:'no-store'});if(r.ok)t=await r.text()}catch(e){}
+ try{d=localStorage.getItem('usersDraft')||''}catch(e){}
+ if(d&&t&&d.trim()===t.trim()){d='';try{localStorage.removeItem('usersDraft')}catch(e){}}
+ USERS=parseU(d||t);
+ if(!USERS.length)USERS=[{u:'camila',h:await hp('camila','123'),a:true}]}
+function dl(n,t){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download=n;document.body.appendChild(a);a.click();a.remove()}
+function setUser(u){USER=u;KEY=BASE+':'+u;
+ try{if(u==='camila'&&!localStorage.getItem(KEY)&&localStorage.getItem(BASE))localStorage.setItem(KEY,localStorage.getItem(BASE))}catch(e){}
+ load();$('who').textContent='Olá, '+u;$('bUsr').hidden=!isAdm();render()}
+async function doLogin(){await ready;var u=$('lU').value.trim().toLowerCase(),p=$('lP').value,e=$('lErr');
+ var x=USERS.filter(function(a){return a.u===u})[0];
+ if(x&&x.h===await hp(u,p)){setUser(u);try{sessionStorage.setItem('torresUser',u)}catch(z){}$('lP').value='';e.hidden=true;$('login').hidden=true;$('app').hidden=false;window.scrollTo(0,0)}
+ else{e.hidden=false;e.textContent='Usuário ou senha incorretos.'}}
+function logout(){USER=null;try{sessionStorage.removeItem('torresUser')}catch(e){}$('app').hidden=true;$('home').hidden=false}
+function enter(){$('home').hidden=true;if(USER){$('app').hidden=false}else{$('login').hidden=false;$('lErr').hidden=true;$('lU').focus()}window.scrollTo(0,0)}
+function exp(){dl('dados-'+USER+'.txt',JSON.stringify(S))}
+function imp(el){var f=el.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!Array.isArray(o.torres)||!Array.isArray(o.cir))throw 0;if(!confirm('Substituir os dados atuais pelos do arquivo?'))return;S=o;persist();closeM('mCfg');render()}catch(e){alert('Arquivo inválido.')}el.value=''};r.readAsText(f)}
+function commitU(){try{localStorage.setItem('usersDraft',serU())}catch(e){}uDel=null;drawUsr()}
+function openUsr(){if(!isAdm())return;$('uErr').hidden=true;drawUsr();$('mUsr').classList.add('open')}
+function drawUsr(){$('usrList').innerHTML=USERS.map(function(x,i){var eu=x.u===USER;
+ return '<div class="card"><div class="top"><span>'+esc(x.u)+(eu?' (você)':'')+'</span><span>'+(x.a?'Admin':'Usuário')+'</span></div>'
+ +'<div class="pw"><input id="np'+i+'" placeholder="Nova senha"><button onclick="usrPw('+i+')">Salvar senha</button></div>'
+ +(eu?'':'<div class="acts"><button class="ghost" onclick="usrRole('+i+')">'+(x.a?'Tornar usuário':'Tornar admin')+'</button><button class="ghost" onclick="usrDel('+i+')">'+(uDel===i?'Toque de novo p/ remover':'Remover')+'</button></div>')+'</div>'}).join('')}
+async function usrPw(i){var p=$('np'+i).value;if(!p)return;USERS[i].h=await hp(USERS[i].u,p);commitU()}
+function usrRole(i){USERS[i].a=!USERS[i].a;commitU()}
+function usrDel(i){if(uDel===i){USERS.splice(i,1);commitU()}else{uDel=i;drawUsr()}}
+async function addUsr(){var u=$('nU').value.trim().toLowerCase(),p=$('nP').value,e=$('uErr');e.hidden=false;
+ if(!/^[a-z0-9._-]+$/.test(u)){e.textContent='Usuário: use só letras, números, ponto, hífen ou _.';return}
+ if(!p){e.textContent='Defina uma senha.';return}
+ if(USERS.some(function(x){return x.u===u})){e.textContent='Esse usuário já existe.';return}
+ USERS.push({u:u,h:await hp(u,p),a:$('nA').value==='1'});e.hidden=true;$('nU').value='';$('nP').value='';commitU()}
+function goHome(){$('app').hidden=true;$('home').hidden=false}
+var NOMES={sala:'Em sala',andamento:'Acontecendo',fim:'Acabou',cancel:'Cancelou'};
+function mins(h){var p=(h||'').split(':');return p.length<2?null:(+p[0])*60+(+p[1])}
+function dur(c){return +c.dur||120}
+function conflitos(o,ig){var s=mins(o.hora);if(s===null)return[];var e=s+dur(o);
+ return S.cir.filter(function(c){if(c.id===ig||c.dia!==o.dia||c.torre!=o.torre||c.st==='fim'||c.st==='cancel')return false;
+  var s2=mins(c.hora);if(s2===null)return false;return s<s2+dur(c)&&s2<e})}
+function marcaT(n){var t=S.torres.filter(function(x){return x.n==n})[0];return t?t.marca:''}
+function render(){
+ var d=$('dia').value,L=S.cir.filter(function(c){return c.dia===d}).sort(function(a,b){return (a.hora||'').localeCompare(b.hora||'')});
+ $('towers').innerHTML=S.torres.map(function(t){
+  var u=L.filter(function(c){return c.torre==t.n&&(c.st==='sala'||c.st==='andamento')})[0];
+  return '<div class="tw '+(u?u.st:'')+'"><b>Torre '+t.n+'</b>'+esc(t.marca||'—')+'<br>'+(u?NOMES[u.st]+' · sala '+esc(u.sala):'livre')+'</div>'}).join('');
+ $('list').innerHTML=L.length?L.map(function(c){
+  var cf=(c.st==='fim'||c.st==='cancel')?[]:conflitos(c,c.id);
+  var b=['sala','andamento','fim','cancel'].map(function(k){return '<button class="b-'+k+(c.st===k?' on':'')+'" onclick="setSt(\''+c.id+'\',\''+k+'\')">'+(k==='fim'?'Acabou':NOMES[k])+'</button>'}).join('');
+  var mat=c.mat||c.marca||'';
+  return '<div class="card '+(c.st||'')+'"><div class="top"><span>'+esc(c.hora)+' · '+esc(c.proc)+'</span><span>Sala '+esc(c.sala)+'</span></div>'
+  +'<div class="sub">Dr(a). '+esc(c.med)+' · Torre '+esc(c.torre)+(marcaT(c.torre)?' ('+esc(marcaT(c.torre))+')':'')+(mat?' · Material: '+esc(mat):'')+'</div>'
+  +(cf.length?'<div class="badge">⚠ Torre '+esc(c.torre)+' também marcada às '+cf.map(function(x){return esc(x.hora)}).join(', ')+'</div>':'')
+  +'<div class="st">'+b+'</div>'
+  +'<div class="acts"><button class="ghost" onclick="openForm(\''+c.id+'\')">Editar</button><button class="ghost" onclick="del(\''+c.id+'\')">'+(delId===c.id?'Toque de novo p/ apagar':'Apagar')+'</button></div></div>'}).join(''):'<div class="empty">Nenhuma cirurgia neste dia.<br>Toque no + para anotar.</div>'}
+function setSt(id,k){S.cir.forEach(function(c){if(c.id===id)c.st=(c.st===k?'':k)});persist();render()}
+function del(id){if(delId===id){S.cir=S.cir.filter(function(c){return c.id!==id});delId=null;persist()}else{delId=id}render()}
+function fillSel(mat){
+ $('fTorre').innerHTML=S.torres.map(function(t){return '<option value="'+t.n+'">Torre '+t.n+(t.marca?' – '+esc(t.marca):'')+'</option>'}).join('');
+ var m=[];S.torres.forEach(function(t){if(t.marca&&m.indexOf(t.marca)<0)m.push(t.marca)});
+ if(mat&&m.indexOf(mat)<0)m.push(mat);
+ $('fMat').innerHTML='<option value="">— escolher —</option>'+m.map(function(x){return '<option>'+esc(x)+'</option>'}).join('');
+ $('fMat').value=mat||''}
+function cur(){return{hora:$('fHora').value,dur:$('fDur').value,torre:$('fTorre').value,dia:$('dia').value,mat:$('fMat').value}}
+function check(){var o=cur(),cf=conflitos(o,editId),a=$('fAlert');
+ if(cf.length){a.hidden=false;a.textContent='⚠ Torre '+o.torre+' já está marcada às '+cf.map(function(x){return x.hora+' ('+(x.med||'sem médico')+', sala '+x.sala+')'}).join('; ')}else a.hidden=true;
+ var sg=$('fSug');
+ if(!o.hora){sg.innerHTML='Informe o horário para ver a sugestão de torre.';return}
+ var livres=S.torres.filter(function(t){return !conflitos({hora:o.hora,dur:o.dur,torre:t.n,dia:o.dia},editId).length});
+ if(!livres.length){sg.innerHTML='Nenhuma torre livre nesse horário.';return}
+ var pref=o.mat?livres.filter(function(t){return t.marca===o.mat}):[],pick=pref[0]||livres[0];
+ var txt=pref.length?'Sugestão: <b>Torre '+pick.n+' ('+esc(pick.marca)+')</b>, da marca do material, livre neste horário.'
+  :(o.mat?'A torre da marca '+esc(o.mat)+' está ocupada nesse horário. ':'')+'Livres: '+livres.map(function(t){return 'Torre '+t.n+(t.marca?' ('+esc(t.marca)+')':'')}).join(', ')+'.';
+ sg.innerHTML=txt+(String(pick.n)!==String(o.torre)?'<br><button class="rose" onclick="usar('+pick.n+')">Usar Torre '+pick.n+'</button>':'')}
+function usar(n){$('fTorre').value=n;check()}
+function openForm(id){editId=id||null;var c=S.cir.filter(function(x){return x.id===id})[0]||{};
+ fillSel(c.mat||c.marca||'');
+ $('fTitle').textContent=id?'Editar cirurgia':'Nova cirurgia';
+ $('fHora').value=c.hora||'';$('fDur').value=c.dur||'120';$('fMed').value=c.med||'';$('fProc').value=c.proc||'';$('fSala').value=c.sala||'';
+ if(c.torre)$('fTorre').value=c.torre;
+ check();$('mForm').classList.add('open')}
+function closeM(i){$(i).classList.remove('open')}
+function save(){var o={hora:$('fHora').value,dur:$('fDur').value,med:$('fMed').value.trim(),proc:$('fProc').value.trim(),sala:$('fSala').value.trim(),torre:$('fTorre').value,mat:$('fMat').value,dia:$('dia').value};
+ if(editId){S.cir.forEach(function(c){if(c.id===editId)Object.assign(c,o)})}else{o.id=String(Date.now());o.st='';S.cir.push(o)}
+ persist();closeM('mForm');render()}
+function openCfg(){$('cfgList').innerHTML=S.torres.map(function(t,i){return '<label>Torre '+t.n+'</label><input id="cm'+i+'" value="'+esc(t.marca)+'" placeholder="Representante / marca">'}).join('');$('mCfg').classList.add('open')}
+function saveCfg(){S.torres.forEach(function(t,i){t.marca=$('cm'+i).value.trim()});persist();closeM('mCfg');render()}
+function openSum(){var d=$('dia').value,L=S.cir.filter(function(c){return c.dia===d});
+ function n(f){return L.filter(f).length}
+ var por=S.torres.map(function(t){var k=n(function(c){return c.torre==t.n&&c.st!=='cancel'});return k?'<div>Torre '+t.n+(t.marca?' ('+esc(t.marca)+')':'')+': <b style="display:inline;font-size:16px">'+k+'</b> cirurgia(s)</div>':''}).join('');
+ $('sumBody').innerHTML='<div class="sum"><div><b>'+L.length+'</b>Total</div><div><b>'+n(function(c){return c.st==='fim'})+'</b>Concluídas</div><div><b>'+n(function(c){return c.st==='andamento'||c.st==='sala'})+'</b>Em sala / acontecendo</div><div><b>'+n(function(c){return !c.st})+'</b>Agendadas</div><div><b>'+n(function(c){return c.st==='cancel'})+'</b>Canceladas</div><div><b>'+S.torres.filter(function(t){return L.some(function(c){return c.torre==t.n&&c.st!=='cancel'})}).length+'</b>Torres usadas</div></div>'
+ +(por?'<label>Uso por torre</label><div class="sum" style="grid-template-columns:1fr;text-align:left">'+por+'</div>':'');
+ $('mSum').classList.add('open')}
+$('dia').value=hoje();
+ready=initUsers().then(function(){var su=null;try{su=sessionStorage.getItem('torresUser')}catch(e){}if(su&&USERS.some(function(x){return x.u===su}))setUser(su)});
+</script>
+</body>
+</html>
