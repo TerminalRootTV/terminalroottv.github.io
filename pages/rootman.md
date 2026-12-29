@@ -2,92 +2,107 @@
 layout: page
 title: "Rootman The Dev"
 permalink: "/rootman/"
-image: '/assets/img/cpp/cpp-terminalroot.jpg'
-description: 'Aprendar a criar games CLI, programas gráficos para Linux e Windows, AppImages e entre muitas outras coisas.'
+image: '/assets/img/gamedev/rootman-the-dev/rootman-the-dev.png'
+description: 'A saga de todo Distro hopping resumida em um jogo!'
 ---
 
 ![{{ page.title }}]({{ page.image }} "{{ page.description }}")
 
 ---
 
-## O que você vai aprender ? 
-Essa página contém descrição de **3 Cursos Modernos de C++** :
+> [ENGLISH VERSION](https://en.terminalroot.com.br/rootman)
 
-# ✔️  Curso de C++ Moderno para Iniciantes
-Para quem deseja aprender a criar programas de **alta performance** e do jeito certo e atualizado. Você aprenderá a criar seus primeiros programas em C++ pelo Terminal e outros.
+**Rootman The Dev** é um jogo de plataforma 2D desenvolvido com [C++](https://terminalroot.com.br/cpp) usando a biblioteca [SFML](https://terminalroot.com.br/sfml).
 
-## Valor desse Curso *R$ 79,90*
-> Escolha uma das formas abaixo para comprar o curso.
+Conta a história/saga de um desenvolvedor que inicia sua jornada de migração para distros [GNU](https://terminalroot.com.br/tags#gnu)/[Linux](https://terminalroot.com.br/tags#gnulinux) partindo do [Windows](https://terminalroot.com.br/tags#windows).
 
-<a href="https://cutt.ly/Cpaypal_i" class="btn btn-lg btn-info btn-block my-2 py-3">
-  <i class="fab fa-paypal"></i> Comprar com PayPal
-</a>
+O jogo é composto por 10 fases, onde cada fase representa um sistema operacional e uma interface gráfica ou gerenciador de janelas específico. Para passar de fase, você precisa coletar terminais e encontrar o GNU, que só aparece depois de coletados, no mínimo, 100 terminais.
 
-<a href="https://cutt.ly/CppIniciante" class="btn btn-lg btn-danger btn-block my-2 py-3">
-  <i class="fas fa-graduation-cap"></i> Comprar na Udemy
-</a>
+Cada fase possui inimigos e desafios baseados em vírus, gerenciadores de pacotes, bugs, janelas, falhas, processos... tudo relacionado àquele sistema. Na batalha final, você ainda precisa digitar comandos a tempo para evitar danos.
 
-## Assista alguns vídeos desse curso
-+ [▶️  Apresentação](https://www.youtube.com/watch?v=C4HPF6vwZS4)
-+ [▶️  Introdução](https://www.youtube.com/watch?v=a-WTdgb9mFc)
-+ [▶️  Funções Recursivas](https://www.youtube.com/watch?v=QSqOJ7YAlBM)
+Você começa no Windows (Windowsland), depois vai para o Ubuntu (Ubuntuland) e segue até o final, com surpresas durante o processo. Ao final você vê o resultado de ter completado essa jornada, mas é preciso lembrar: o jogo não é fácil!
+
+Antes de começar, escolha a dificuldade: **Fácil**, **Médio** ou **Difícil**. O jogo está disponível em português, inglês e espanhol.
+
+A cada ponto de restauração que você atingir, você ganha mais uma vida.
 
 ---
 
-# ✔️  Curso de C++ Moderno Avançado
-Aprenda todo o alicerce de **Programação Orientada a Objetos** com C++. Além de diversos exemplos e exercícios e primeiros passos com as bibliotecas mais conhecidas do C++ como: **Ncurses** para criação de gráficos pelo Terminal, **Games CLI**, **GTK+** para criação de seu primeiros programas com Interface Gráfica, **Conexão com banco de dados MySQL e SQLite**, **Desenvolvimento Web** com C++ e entre outras bibliotecas.
+## Controles do Rootman
+1. **← →** fazem o Rootman correr, e **A / D** fazem andar (um toque no **Shift** esquerdo inverte essas teclas);
+2. **Espaço**, **W** ou **↑** para pular (segure para ir mais alto);
+3. **↓** ou **S** para agachar;
+4. **C** para dar socos (3 por fase);
+5. **X** para arremessar um objeto e mandar o inimigo para o `cat /dev/null > enemy` (3 por fase);
+6. **Z** para rolar no chão;
+7. **↑ / ↓** (ou **W / S**) para subir e descer escadas;
+8. **M** liga/desliga o som e **Esc** abre a opção de sair.
 
-Além de diversos tutoriais inclusos como: obter informações de data e hora de forma correta; gerar números randômicos em tempo de execução e entre outros. Entender como tudo funciona para que você possa ler códigos fonte em repositórios online de controles de versão, como o GitHub por exemplo e entender a lógica do programa, podendo contribuir de forma padronizada e/ou que outros programadores possam contribuir com seus projetos.
+Para pausar o jogo, basta teclar **F2** ou minimizar a janela interna, bem como sair/enecerrar é só clicar no **X** da janela interna.
 
-## Valor desse Curso *R$ 159,90*
-> Escolha uma das formas abaixo para comprar o curso.
-
-<a href="https://cutt.ly/Cpaypal_a" class="btn btn-lg btn-info btn-block my-2 py-3">
-  <i class="fab fa-paypal"></i> Comprar com PayPal
-</a>
-
-<a href="https://cutt.ly/CppAvancado" class="btn btn-lg btn-danger btn-block my-2 py-3">
-  <i class="fas fa-graduation-cap"></i> Comprar na Udemy
-</a>
-
-## Assista alguns vídeos desse curso
-+ [▶️  Apresentação](https://www.youtube.com/watch?v=7cLGQUxDQKU)
-+ [▶️  Introdução](https://www.youtube.com/watch?v=v0pn-FC0s64)
-+ [▶️  Classe Enum, Functors e Aritmética com Ponteiros](https://www.youtube.com/watch?v=PBD4mdyYOkU)
+Você tem 3 pontos de vida. Pular em cima de alguns inimigos também os derrota.
 
 ---
 
-# ✔️  Curso de Qt Moderno com C++ para Linux e Windows
-Para quem deseja aprender a criar **aplicativos gráficos no Linux e Windows** de maneira prática, simples e da forma correta.
+## Sobre as fases
+### 1. Windowsland
+Onde tudo começa. Você encontrará bugs, lixeiras que arremessam lixo, o Clippy com suas "dicas", enxurradas de caixas de erro e vazamentos de memória. Errou? Tela azul!
 
-Aprenda a desenvolver diversos aplicativos como: **Gerenciador de tarefas pessoais**(ToDo), **Navegador**, **Editor de Textos**, **Como Criar um AppImage para qualquer Distribuição Linux**, **Depoly do GitHub com Travis CI**, Como empacotar nossos programas em `.deb`, para sistemas baseados em APT: Debian, Ubuntu, Linux Mint e similares, **Como importar nosso programa para o Windows 10**, **Como criar um instalador gráfico do nosso programa no Windows 10**, além de exemplos práticos para cada tema abordado.
+### 2. Ubuntuland
+Rampas e túneis, com OOM Killer, fork bombs, o apt daemon, Snaps pulantes, processos fantasmas, o Apport e um Atualizador que despenca.
 
-## Valor desse Curso *R$ 149,90*
-> Escolha uma das formas abaixo para comprar o curso.
+### E depois?
+Aí é surpresa! São mais 8 fases, e cada uma você só descobre chegando lá. O que dá para adiantar:
 
-<a href="https://cutt.ly/Cpaypal_qt" class="btn btn-lg btn-info btn-block my-2 py-3">
-  <i class="fab fa-paypal"></i> Comprar com PayPal
-</a>
-
-<a href="https://cutt.ly/CppQt" class="btn btn-lg btn-danger btn-block my-2 py-3">
-  <i class="fas fa-graduation-cap"></i> Comprar na Udemy
-</a>
-
-## Assista alguns vídeos do curso
-+ [▶️  Apresentação](https://www.youtube.com/watch?v=y-Lvlp2YWhA)
-+ [▶️  Introdução](https://www.youtube.com/watch?v=gi4Htu-W-HE)
-+ [▶️  Criando Barras de Menus e Barras de Ferramentas](https://www.youtube.com/watch?v=4fObtgAE2-s)
+- daemons malditos travando o seu caminho;
+- musl e glibc disputando quem vai corromper o seu `malloc()` primeiro;
+- forks sem freio, ponteiros soltos e um belo *segmentation fault* esperando um passo em falso;
+- dependências circulares que se multiplicam enquanto a compilação não termina;
+- um `rm -rf / --no-preserve-root` correndo atrás de você (não olhe para trás);
+- firewalls que bloqueiam tudo e *jails* das quais só se sai no braço;
+- uma horda de inimigos que invertem seus controles, teletransportam e engolem o que você arremessa;
+- um chefe final de 6 braços que só respeita quem sabe digitar o comando certo. `bash: command not found` não será perdoado.
 
 ---
 
-# Deseja adquirir todos os cursos em um pacote promocional ? Aproveite clicando no botão abaixo:
-> *Inclui o Curso de [Desenvolvimento de Games](https://terminalroot.com.br/games)* .
+## Onde conseguir
+> No momento está disponível somente na **Itch.io**, mas já estamos trabalhando para futuramente disponibilizar na **Steam** e também outras plataformas.
 
-<a href="https://cutt.ly/promocpp" class="btn btn-lg btn-success btn-block my-2 py-3">
-  <i class="fas fa-graduation-cap"></i> Pacote Promocional com 5 Cursos C++ e desconto de mais de 300 reais
+<a href="https://cutt.ly/7yXIJfmB" class="btn btn-lg btn-danger btn-block my-2 py-3">
+  <i class="fas fa-graduation-cap"></i> Comprar na Itch.io
 </a>
 
 
 ---
+
+## Veja algumas capturas de tela do Rootman The Dev
+> As capturas de tela estão em Português, mas lembrando que o jogo pode ser jogado em Inglês e Espanhol também, logo, todos os textos estarão nos idiomas escolhidos ou detectados pelo próprio jogo.
+
+> Fase 1 → Windowsland
+![Fase 1 → Windowsland](/assets/img/gamedev/rootman-the-dev/rootman-01.png) 
+
+> Pausa em Windowsland
+![Pausa em Windowsland](/assets/img/gamedev/rootman-the-dev/rootman-02.png) 
+
+> Quando perde as 3 vidas em Windowsland
+![Quando perde as 3 vidas em Windowsland](/assets/img/gamedev/rootman-the-dev/rootman-03.png) 
+
+> Quando passa da Windowsland para a Ubuntuland
+![Quando passa da Windowsland para a Ubuntuland](/assets/img/gamedev/rootman-the-dev/rootman-04.png) 
+
+> Menu de fases desbloqueadas
+![](/assets/img/gamedev/rootman-the-dev/rootman-05.png)
+
+> Fase 2 → Ubuntuland
+![Menu de fases desbloqueadas](/assets/img/gamedev/rootman-the-dev/rootman-06.png)
+
+> Pausa em Ubuntuland(ela usa GNOME, mas cada fase tem seu Ambiente desktop ou gerenciador de janelas específico)
+![Pausa em Ubuntuland(ela usa GNOME, mas cada fase tem seu Ambiente desktop ou gerenciador de janelas específico)](/assets/img/gamedev/rootman-the-dev/rootman-07.png)
+
+> Quando perde as 3 vidas em Ubuntuland
+![Quando perde as 3 vidas em Ubuntuland](/assets/img/gamedev/rootman-the-dev/rootman-08.png)
+
+> SPOILER, essa é uma parte da Gentooland, mas a ordem dela, com certeza, não é uma das primeiras! :)
+![SPOILER, essa é uma parte da Gentooland, mas a ordem dela, com certeza, não é uma das primeiras! :)](/assets/img/gamedev/rootman-the-dev/rootman-09.png)
 
 
