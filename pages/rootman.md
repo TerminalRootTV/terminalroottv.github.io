@@ -72,6 +72,10 @@ Aí é surpresa! São mais 8 fases, e cada uma você só descobre chegando lá. 
   <i class="fas fa-graduation-cap"></i> Comprar na Itch.io
 </a>
 
+## Jogue o Demo gratuitamente
++ Download para Windows(.exe): <https://github.com/terroo/rootman/releases/download/appimage/Rootman-Demo-windows.zip>
++ Download para GNU/LInux(AppImage): <https://github.com/terroo/rootman/releases/download/appimage/Rootman-Demo-x86_64.AppImage>
+
 
 ---
 
